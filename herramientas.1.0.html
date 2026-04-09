@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Emparejar Herramientas PRO</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #f59e0b;
+            --success: #22c55e;
+            --bg: #e33f3f;
+        }
+
+        body {
+            background: linear-gradient(180deg, #020617, #0f172a);
+            color: white;
+            font-family: system-ui;
+        }
+
+        /* LAYOUT */
+        .main {
+            display: grid;
+            grid-template-columns: 4fr 4fr;
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* GALERIA */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: #c99292;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .photo-card.dragover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+
+        .photo-card.ok {
+            border-color: var(--success);
+            box-shadow: 0 0 15px rgba(43, 244, 117, 0.6);
+        }
+
+        .photo-card.bad {
+            animation: shake .3s;
+        }
+
+        @keyframes shake {
+            25% {
+                transform: translateX(-5px)
+            }
+
+            50% {
+                transform: translateX(5px)
+            }
+
+            75% {
+                transform: translateX(-5px)
+            }
+        }
+
+        .photo-label {
+            background: #e11515;
+            text-align: center;
+            padding: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* PANEL DERECHO */
+        .panel {
+            background: #020617;
+            padding: 15px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* TOOLS */
+        .tools {
+            display: grid;
+            grid-template-columns: 2fr 2fr;
+            gap: 30px;
+        }
+
+        .chip {
+            background: #ffffff;
+            border: 2px solid var(--accent);
+            color: black;
+            font-family: Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding: 10%;
+            text-align: center;
+            border-radius: 50px;
+            cursor: grab;
+            font-weight: bold;
+        }
+
+        .chip:active {
+            cursor: grabbing;
+        }
+
+        .chip.done {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* PROGRESO */
+        .progress {
+            height: 10px;
+            background: #d3c7c7;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: 0.3s;
+        }
+
+        #feedback {
+            font-weight: 600;
+            min-height: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-4">
+
+        <h2>🔧 ADIVINA LA HERRAMIENTA</h2>
+        <br>
+        <div class="main">
+            <!-- GALERIA -->
+            <div class="gallery" id="gallery"></div>
+            <!-- PANEL -->
+            <div class="panel">
+                <div>
+                    <strong>Progreso</strong>
+                    <div class="progress">
+                        <div class="bar" id="bar"></div>
+                    </div>
+                </div>
+
+                <div class="tools" id="tools"></div>
+
+                <div id="feedback"></div>
+
+                <button id="reset" class="btn btn-light btn-sm">Reiniciar</button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        const DATA = [
+            { id: 'martillo', name: 'Martillo', img: 'martillo.jpg' },
+            { id: 'serrucho', name: 'Serrucho', img: 'serrucho.jpg' },
+            { id: 'taladro', name: 'Taladro', img: 'taladro.jpg' },
+            { id: 'cinta', name: 'Cinta métrica', img: 'cinta_metrica.jpg' }
+        ];
+
+        let correct = 0;
+
+        const gallery = document.getElementById("gallery");
+        const tools = document.getElementById("tools");
+        const feedback = document.getElementById("feedback");
+        const bar = document.getElementById("bar");
+
+        function speak(text) {
+            if (!speechSynthesis) return;
+            let u = new SpeechSynthesisUtterance(text);
+            u.lang = 'es-AR';
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+        }
+
+        function updateProgress() {
+            let percent = (correct / DATA.length) * 100;
+            bar.style.width = percent + "%";
+        }
+
+        function render() {
+
+            gallery.innerHTML = "";
+            tools.innerHTML = "";
+            feedback.textContent = "";
+            correct = 0;
+            updateProgress();
+
+            /* GALERIA */
+            DATA.forEach(d => {
+                let card = document.createElement("div");
+                card.className = "photo-card";
+                card.dataset.id = d.id;
+
+                card.innerHTML = `
+<img src="${d.img}" style="width:100%;height:180px;object-fit:cover">
+<div class="photo-label">Soltar aquí</div>
+`;
+
+                card.addEventListener("dragover", e => {
+                    e.preventDefault();
+                    card.classList.add("dragover");
+                });
+
+                card.addEventListener("dragleave", () => {
+                    card.classList.remove("dragover");
+                });
+
+                card.addEventListener("drop", e => {
+                    e.preventDefault();
+                    card.classList.remove("dragover");
+
+                    let id = e.dataTransfer.getData("id");
+                    let chip = document.querySelector(`[data-id='${id}']`);
+                    check(card, chip);
+                });
+
+                gallery.appendChild(card);
+            });
+
+            /* TOOLS */
+            [...DATA].sort(() => Math.random() - 0.5).forEach(d => {
+                let chip = document.createElement("div");
+                chip.className = "chip";
+                chip.textContent = d.name;
+                chip.draggable = true;
+                chip.dataset.id = d.id;
+
+                chip.addEventListener("dragstart", e => {
+                    e.dataTransfer.setData("id", d.id);
+                    speak(d.name);
+                });
+
+                tools.appendChild(chip);
+            });
+
+        }
+
+        function check(card, chip) {
+
+            let ok = card.dataset.id === chip.dataset.id;
+
+            card.classList.remove("ok", "bad");
+
+            if (ok) {
+                card.classList.add("ok");
+                chip.classList.add("done");
+
+                feedback.textContent = "✔ Correcto";
+                feedback.style.color = "#22c55e";
+
+                speak("Correcto");
+
+                correct++;
+                updateProgress();
+
+                if (correct === DATA.length) {
+                    setTimeout(() => {
+                        feedback.textContent = "🎉 Completado!";
+                        speak("Felicitaciones");
+                    }, 300);
+                }
+
+            } else {
+                card.classList.add("bad");
+                feedback.textContent = "❌ Incorrecto";
+                feedback.style.color = "#ef4444";
+                speak("Incorrecto");
+            }
+
+        }
+
+        document.getElementById("reset").onclick = render;
+
+        render();
+
+    </script>
+
+</body>
+
+</html>
