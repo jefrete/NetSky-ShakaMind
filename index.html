@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CORTOCIRCUITO · cortá el bucle</title>
+<title>SHAKA-MIND · autorregulación en 60 segundos</title>
 <style>
 :root{--bg:#050508;--cy:#00f0ff;--gr:#39ff14;--am:#ffaa00;--tx:#eaf6ff;--mu:#9fb3c2;
   --padbot:max(18px,env(safe-area-inset-bottom));color-scheme:dark}
@@ -12,14 +12,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:
 button,select{font-family:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--am);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden}
-#top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 16px;background:linear-gradient(var(--bg) 55%,transparent)}
-.brand{color:var(--cy);letter-spacing:.16em;font-size:12px;font-weight:900}
-.tl{display:flex;gap:8px}
-.ico{width:44px;height:44px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff10;color:var(--tx);font-size:20px}
-.help{min-height:44px;max-width:140px;padding:6px 10px;border:0;border-radius:12px;background:var(--am);color:#1a1000;font-weight:800;font-size:11px;line-height:1.15}
+#top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:max(8px,env(safe-area-inset-top)) 12px 16px;background:linear-gradient(var(--bg) 55%,transparent)}
+.brand{color:var(--cy);letter-spacing:.14em;font-size:15px;font-weight:900}
+.tl{display:flex;gap:6px;align-items:center}
+.ico{width:42px;height:42px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff10;color:var(--tx);font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+.help{min-height:42px;max-width:138px;padding:6px 9px;border:2px solid #ff6b7a;border-radius:12px;background:#d90f26;color:#fff;font-weight:900;font-size:10.5px;line-height:1.15;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 0 16px #d90f2699}
 .sec{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;gap:12px;padding:84px 16px var(--padbot);overflow:auto}
 .sec.on{display:flex}.ctr{justify-content:center}.sp{justify-content:space-between}
-.pn{background:#050508b0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:16px;padding:12px 16px;max-width:min(92vw,620px);text-align:center}
+.pn{background:#050508b8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid #ffffff14;border-radius:16px;padding:12px 16px;max-width:min(92vw,620px);text-align:center}
 h1,h2{margin:0 0 6px;line-height:1.15}h1{font-size:clamp(28px,7vw,46px);font-weight:900}h2{font-size:clamp(21px,5vw,30px)}
 p{margin:6px 0;line-height:1.4}.mu{color:var(--mu);font-size:14px}.tag{color:var(--cy);font-size:12px;letter-spacing:.16em;font-weight:800}.wn{color:var(--am);font-size:14px}
 .st{display:flex;flex-direction:column;gap:10px;width:min(92vw,520px)}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -27,8 +27,9 @@ p{margin:6px 0;line-height:1.4}.mu{color:var(--mu);font-size:14px}.tag{color:var
 .btn.a{background:#ffffff12;color:var(--tx);border:2px solid #ffffff40;box-shadow:none}.btn.g{background:var(--gr)}.btn.o{background:var(--am)}.btn.s{min-height:46px;font-size:14px;padding:8px 14px}
 .mob{text-align:left}.mob b{display:block;font-size:17px}.mob span{font-weight:500;font-size:13px;opacity:.85}
 #pw{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;perspective:700px;pointer-events:none}
-.ph{font-weight:900;font-size:clamp(28px,7vw,68px);text-align:center;padding:0 20px;max-width:900px;text-shadow:0 0 28px #00f0ff99;animation:z var(--d) cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes z{0%{transform:translateZ(-900px);opacity:0;filter:blur(8px)}25%{opacity:1;filter:blur(0)}80%{opacity:1}100%{transform:translateZ(260px);opacity:0}}
+.ph{font-weight:900;font-size:clamp(24px,6.5vw,58px);line-height:1.2;text-align:center;padding:0;max-width:min(900px,84vw);overflow-wrap:break-word;hyphens:auto;text-shadow:0 0 28px #00f0ff99;animation:z var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes z{0%{transform:translateZ(-900px);opacity:0;filter:blur(8px)}25%{opacity:1;filter:blur(0);transform:translateZ(0)}80%{opacity:1}100%{transform:translateZ(70px);opacity:0}}
+.ph.long{font-size:clamp(20px,5.2vw,40px);line-height:1.28}.ph.xl{font-size:clamp(18px,4.5vw,34px);line-height:1.3}
 .slot{text-align:center;font-weight:900;font-size:clamp(26px,6.5vw,56px);padding:0 20px;text-shadow:0 0 24px #39ff1488}.slot small{display:block;font-size:13px;letter-spacing:.2em;color:var(--cy);margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.ph{animation:f var(--d) ease forwards}@keyframes f{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}}
 #skip{display:none;position:fixed;z-index:25;left:50%;bottom:var(--padbot);transform:translateX(-50%)}body[data-p=intro] #skip{display:block}
@@ -38,12 +39,26 @@ p{margin:6px 0;line-height:1.4}.mu{color:var(--mu);font-size:14px}.tag{color:var
 .cue{min-height:1.4em;font-size:clamp(18px,4vw,26px);font-weight:800;color:var(--gr);text-align:center;text-shadow:0 0 14px #000}
 .big{font-weight:900;font-size:clamp(24px,6.5vw,38px);color:#021014;border:0;border-radius:999px;padding:28px;width:min(88vw,440px);background:linear-gradient(135deg,var(--cy),var(--gr));box-shadow:0 0 40px #00f0ff80,0 0 90px #39ff1440}
 .en .btn{width:44px;min-height:44px;padding:0;border-radius:12px}.en .btn.sel{background:var(--gr);color:#031014}
-dialog{background:#0b0f14;color:var(--tx);border:2px solid var(--am);border-radius:18px;max-width:min(92vw,560px);max-height:88vh;overflow:auto;padding:20px;overscroll-behavior:contain}dialog::backdrop{background:#000b}
-dialog h2{color:var(--am)}.ln{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}.ln li{background:#ffffff0d;border-radius:12px;padding:10px 12px}.ln b{display:block}.ln a{color:var(--cy);font-weight:800;font-size:18px;text-decoration:none}
-select{width:100%;min-height:48px;border-radius:12px;background:#111821;color:var(--tx);border:2px solid #ffffff40;padding:8px;font-size:15px}
+.quote-box{border-left:3px solid var(--am);padding:8px 12px;margin:8px 0;background:#ffaa0010;border-radius:0 10px 10px 0;text-align:left}
+.quote-box small{display:block;color:var(--am);font-size:11px;letter-spacing:.14em;font-weight:800;text-transform:uppercase;margin-bottom:2px}
+dialog{background:#0b0f14;color:var(--tx);border:2px solid var(--am);border-radius:18px;max-width:min(94vw,600px);max-height:88vh;overflow:auto;padding:20px;overscroll-behavior:contain}dialog::backdrop{background:#000c}
+dialog h2{color:var(--am)}#dh{border-color:#d90f26}#dh h2{color:#ff4d5e}.ln{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:8px}.ln li{background:#ffffff0d;border-radius:12px;padding:10px 12px}.ln b{display:block}.ln a{color:var(--cy);font-weight:800;font-size:18px;text-decoration:none}
+select{width:100%;min-height:46px;border-radius:12px;background:#111821;color:var(--tx);border:2px solid #ffffff40;padding:8px;font-size:15px}
 label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}label.t input{width:22px;height:22px}
 #fatal{position:fixed;z-index:40;left:16px;right:16px;top:90px;background:#2a0f0f;border:2px solid var(--am);border-radius:14px;padding:14px;text-align:center}
-/* ---- reacción rápida ---- */
+
+/* ---- catálogo / selector por categoría y ejercicio ---- */
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{padding:7px 11px;border-radius:999px;border:1px solid #ffffff30;background:#ffffff0c;color:var(--tx);font-size:12px;font-weight:700}
+.chip.on{background:var(--cy);color:#031014;border-color:var(--cy)}
+.ex-list{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow:auto;margin:10px 0;padding-right:4px}
+.ex-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:var(--tx)}
+.ex-item:hover{border-color:var(--gr);background:#39ff1412}
+.ex-item b{display:block;font-size:15px;color:#fff}
+.ex-item small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+.ex-badge{font-size:11px;font-weight:800;color:var(--cy);white-space:nowrap;background:#00f0ff18;padding:4px 8px;border-radius:8px}
+
+/* ---- minijuegos interactivos ---- */
 #react{position:fixed;inset:0;z-index:22;pointer-events:none;display:none}
 #react.on{display:block}
 #react .tg{position:absolute;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;pointer-events:auto;
@@ -53,8 +68,33 @@ label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}la
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 @keyframes tg{0%,100%{box-shadow:0 0 22px #39ff14c0,inset 0 0 8px #ffffff80}50%{box-shadow:0 0 44px #39ff14ff,inset 0 0 16px #ffffffff}}
 @media(prefers-reduced-motion:reduce){#react .tg{animation:none}}
+
+/* Juego 2: Disolver pensamientos intrusivos */
+#react .thought-orb{position:absolute;padding:12px 16px;border-radius:999px;border:2px solid var(--am);cursor:pointer;pointer-events:auto;
+  background:radial-gradient(circle at 30% 30%,#3d2600,#140c00);color:#ffd98e;font-weight:800;font-size:13px;
+  box-shadow:0 0 22px #ffaa0066;transition:transform .15s,opacity .2s;touch-action:manipulation;max-width:190px;text-align:center}
+#react .thought-orb.pop{transform:scale(1.35);opacity:0;border-color:var(--cy);color:var(--cy)}
+
+/* Juego 3: Pulso Zen */
+#zen-wrap{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:200px;height:200px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+#zen-target{position:absolute;width:140px;height:140px;border-radius:50%;border:3px dashed var(--cy);box-shadow:0 0 20px #00f0ff44;pointer-events:none}
+#zen-pulse{width:40px;height:40px;border-radius:50%;border:0;background:radial-gradient(circle,#b8ffd0,var(--gr));box-shadow:0 0 28px var(--gr);cursor:pointer;touch-action:manipulation}
+
+/* ---- pantalla de inicio ---- */
+#st{justify-content:space-between;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.ttl{font-size:clamp(38px,10.5vw,62px)!important;letter-spacing:.04em}
+.lead{font-size:clamp(19px,4.8vw,25px);font-weight:800;color:var(--cy);margin:4px 0}
+.go{margin-top:auto;width:136px;height:136px;min-height:0;border-radius:50%;padding:0;font-size:19px;letter-spacing:.14em;flex:none;
+  box-shadow:0 0 0 6px #00f0ff22,0 0 40px #00f0ff88;animation:gp 2.4s ease-in-out infinite}
+@keyframes gp{50%{box-shadow:0 0 0 12px #00f0ff14,0 0 60px #00f0ffbb}}
+@media(prefers-reduced-motion:reduce){.go{animation:none}}
+.foot{width:min(92vw,520px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.half .btn{min-height:42px;font-size:13px;padding:6px 8px}
+.legal{font-size:11px;color:var(--mu);text-align:center;margin:2px 0 0;line-height:1.3}
+.credit{font-size:9px;color:#9fb3c280;text-align:center;margin:0}
+@media (max-width:400px){.ico{width:38px;height:38px;font-size:16px}.help{max-width:118px;font-size:9.5px;padding:5px 7px}.brand{font-size:14px}}
 #ch.react #hs,#ch.react #hw,#ch.react .bar,#ch.react #cu{display:none}
-/* ---- mobile: dejar libre la barra de navegación ---- */
 @media (max-width:720px),(pointer:coarse){
   :root{--padbot:calc(max(24px,env(safe-area-inset-bottom)) + 88px)}
   dialog{max-height:calc(100dvh - 96px);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -62,21 +102,29 @@ label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}la
 </style></head>
 <body data-p="start">
 <canvas id="c" aria-hidden="true"></canvas><div id="lv" class="sr" role="status" aria-live="polite"></div><div id="pw" aria-hidden="true"></div><div id="react" aria-hidden="true"></div><div id="fatal" hidden></div>
-<header id="top"><b class="brand">CORTOCIRCUITO</b><div class="tl">
-<button id="bS" class="ico" aria-label="Sonido" title="Sonido">🔊</button><button id="bV" class="ico" aria-label="Voz y ajustes" title="Elegir voz">🗣️</button>
-<button id="bH" class="help">HABLAR CON ALGUIEN AHORA</button></div></header>
 
-<section id="st" class="sec ctr on">
-<div class="pn"><h1>CORTOCIRCUITO</h1><p>Cortá el bucle. Movimiento, respiración, mente y un poco de absurdo, en retos de un minuto.</p>
-<p class="mu">Sin destellos. No es terapia ni reemplaza ayuda profesional: si estás mal o en peligro, el botón naranja de arriba está siempre.</p></div>
-<div class="st"><button id="bE" class="btn">ENTRAR</button><button id="bQ" class="btn a s">Entrar en silencio (sin sonido ni voz)</button><button id="bV2" class="btn a s">🗣️ Elegir voz</button></div></section>
+<header id="top"><b class="brand">SHAKA-MIND</b><div class="tl">
+<button id="bCat" class="ico" aria-label="Explorar categorías y ejercicios" title="Catálogo">📋</button>
+<button id="bS" class="ico" aria-label="Sonido" title="Sonido">🔊</button>
+<button id="bV" class="ico" aria-label="Voz y ajustes" title="Elegir voz">🗣️</button>
+<button id="bH" class="help" aria-label="Atención al suicida: hablar con alguien ahora">🆘 ATENCIÓN AL SUICIDA</button></div></header>
+
+<section id="st" class="sec on">
+<div class="pn"><h1 class="ttl">SHAKA-MIND</h1><p class="lead">Tu mente se acelera. Vos tomás el control.</p>
+<p class="mu">Retos de 60 segundos de cuerpo, respiración y enfoque para autorregularte justo cuando más lo necesitás.</p></div>
+<button id="bE" class="btn go">ENTRAR</button>
+<div class="foot">
+<div class="half"><button id="bV2" class="btn a s">🗣️ Elegir voz</button><button id="bQ" class="btn a s">🔇 Sin sonido</button></div>
+<p class="legal">No es terapia ni reemplaza la atención médica o psicológica. Si estás en peligro, usá el botón rojo de arriba.</p>
+<p class="credit">Cabeza 3D: Lee Perry-Smith · Infinite Realities · CC BY 3.0</p>
+</div></section>
 
 <section id="se" class="sec ctr">
 <div class="pn"><h1>¿Cómo está tu cuerpo ahora?</h1><p class="mu">Hacé lo que puedas. Parar siempre está bien.</p></div>
 <div class="st">
-<button class="btn mob" data-m="f"><b>MOVILIDAD COMPLETA</b><span>Sentadillas, burpees, baile</span></button>
-<button class="btn mob g" data-m="u"><b>TREN SUPERIOR / SILLA</b><span>Flexiones inclinadas, golpes al aire, tensión</span></button>
-<button class="btn mob o" data-m="m"><b>ENERGÍA MÍNIMA / EN EL PISO</b><span>Respiración, mente, apretar y soltar</span></button></div></section>
+<button class="btn mob" data-m="f"><b>MOVILIDAD COMPLETA</b><span>Sentadillas, burpees, equilibrio, baile</span></button>
+<button class="btn mob g" data-m="u"><b>TREN SUPERIOR / SILLA</b><span>Flexiones inclinadas, golpes al aire, coordinación</span></button>
+<button class="btn mob o" data-m="m"><b>ENERGÍA MÍNIMA / EN EL PISO</b><span>Respiración, nervio vago, mente y mini-juegos</span></button></div></section>
 
 <section id="ch" class="sec sp">
 <div class="pn"><div id="ct" class="tag"></div><h2 id="ht"></h2><p id="hs"></p><p id="hw" class="wn"></p></div>
@@ -86,13 +134,28 @@ label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}la
 <div class="row"><button id="bP" class="btn a">PARAR</button><button id="bO" class="btn a">OTRO</button><button id="bD" class="btn g">LISTO ✓</button></div></div></section>
 
 <section id="hb" class="sec sp">
-<div class="pn"><h2 id="hm"></h2><p id="hq" class="mu"></p><div id="hst" class="mu"></div></div>
+<div class="pn"><h2 id="hm"></h2>
+<div class="quote-box"><small id="hqTag">SEPARADOR · SABIDURÍA PRÁCTICA</small><p id="hq" style="margin:0;font-size:15px"></p></div>
+<div id="hst" class="mu"></div></div>
 <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
-<button id="bB" class="big">DAME OTRO RETO</button><button id="bF" class="btn a s" hidden>⏸ FRENAR</button>
+<button id="bB" class="big">DAME OTRO RETO</button>
+<div class="row">
+  <button id="bF" class="btn a s" hidden>⏸ FRENAR</button>
+</div>
 <div id="enb" hidden><div class="mu" style="text-align:center;margin-bottom:6px">¿Cómo está tu energía? (opcional)</div><div class="row en" id="en"></div></div>
 <button id="bM" class="btn a s"></button></div></section>
 <button id="skip" class="btn a s">Saltar intro</button>
 
+<!-- CATÁLOGO POR CATEGORÍA Y EJERCICIO -->
+<dialog id="dc" aria-labelledby="dct">
+  <h2 id="dct" style="color:var(--cy)">Explorar ejercicios</h2>
+  <p class="mu" style="margin:2px 0 8px">Filtrá por disciplina o tocá cualquier ejercicio para arrancarlo ahora.</p>
+  <div id="catChips" class="cat-chips"></div>
+  <div id="exList" class="ex-list"></div>
+  <form method="dialog" style="margin-top:10px"><button class="btn" style="width:100%">Cerrar</button></form>
+</dialog>
+
+<!-- AYUDA -->
 <dialog id="dh" aria-labelledby="dht"><h2 id="dht">Hablar con alguien ahora</h2>
 <p>No tenés que atravesar esto solo/a. Podés llamar o escribir ahora mismo.</p>
 <ul class="ln">
@@ -105,6 +168,7 @@ label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}la
 <p><b>Si estás en peligro inmediato</b>, llamá a emergencias (911 o 112) y avisale a alguien cercano.</p>
 <form method="dialog"><button class="btn" style="width:100%">Volver</button></form></dialog>
 
+<!-- VOZ Y SONIDO -->
 <dialog id="dv" aria-labelledby="dvt"><h2 id="dvt" style="color:var(--cy)">Voz y sonido</h2>
 <label for="vsel" class="mu">Voz <span id="vcount"></span></label>
 <select id="vsel"></select>
@@ -121,49 +185,163 @@ label.t{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:15px}la
 <form method="dialog" style="margin-top:12px"><button class="btn" style="width:100%">Listo</button></form></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=a=>a[Math.random()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='cortocircuito.v2';
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='shakamind.v3';
 const S={streak:0,last:'',total:0,sound:true,voice:true,mob:'f',vname:'',energy:[],auto:true,rate:1,allv:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const ds=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const CATS={cue:'Cuerpo y activación',res:'Respiración',men:'Atención y mente',abs:'Absurdo que distrae',pnl:'PNL',est:'Estoicismo práctico',dep:'Salir del pozo'};
-const BPM={cue:[60,110],men:[60,90],abs:[70,100],pnl:[60,70],est:[60,66],dep:[60,80]};
+
+const CATS={
+  cue:'Cuerpo y activación',
+  res:'Respiración',
+  men:'Atención y mente',
+  jue:'Juegos de enfoque',
+  ves:'Equilibrio y vestibular',
+  som:'Terapia somática',
+  vag:'Nervio vago (Polivagal)',
+  act:'ACT y defusión',
+  coo:'Gimnasia cerebral',
+  voz:'Neuroacústica y voz',
+  abs:'Absurdo que distrae',
+  pnl:'PNL',
+  est:'Estoicismo práctico',
+  dep:'Salir del pozo'
+};
+const BPM={cue:[60,110],men:[60,90],jue:[75,105],ves:[60,72],som:[60,68],vag:[60,65],act:[60,70],coo:[72,104],voz:[60,68],abs:[70,100],pnl:[60,70],est:[60,66],dep:[60,80]};
 const MN={f:'Movilidad completa',u:'Tren superior / silla',m:'Energía mínima / piso'};
-const DEEP=['Lo que sentís es real. Y no es para siempre.','No hace falta tener ganas para empezar. Las ganas llegan después.','Un pensamiento no es una orden.','Estás más cerca de salir de lo que parece.','Esto también pasa. Todo pasa.','Pedir ayuda no es rendirse. Es estrategia.','No sos tu cabeza. Sos quien la observa.','Un paso chiquito sigue siendo un paso.','Nadie sale del pozo de un salto. Se sale de a un minuto.','Seguir acá, aun cansado/a, ya es ser valiente.','No controlás lo que pasó, pero sí lo que hacés ahora.','Hoy alcanza con un minuto.'];
+
+/* ---- SEPARADORES: MENSAJES BUDISTAS Y ESTOICOS ---- */
+const WISDOM=[
+  {t:'Budismo · Impermanencia (Anicca)',q:'«Todo lo que surge tiene la naturaleza de cesar. Esta tormenta mental también está de paso.»'},
+  {t:'Estoicismo · Marco Aurelio',q:'«Tienes poder sobre tu mente, no sobre los acontecimientos externos. Date cuenta de esto y encontrarás fuerza.»'},
+  {t:'Budismo · Atención Plena',q:'«El dolor es inevitable; el sufrimiento es la historia que la mente construye alrededor del dolor.»'},
+  {t:'Estoicismo · Séneca',q:'«Sufrimos más a menudo en la imaginación que en la realidad.»'},
+  {t:'Budismo · Zen',q:'«Cuando camines, camina. Cuando respires, respira. No le des alojamiento al pensamiento que ya pasó.»'},
+  {t:'Estoicismo · Epicteto',q:'«No son las cosas las que nos perturban, sino nuestra opinión sobre las cosas.»'},
+  {t:'Budismo · Compasión (Metta)',q:'«Háblate hoy con la misma paciencia con la que sostendrías a un amigo cansado.»'},
+  {t:'Estoicismo · Amor Fati',q:'«No pidas que las cosas pasen como deseas; trabaja con lo que hay frente a ti ahora mismo.»'},
+  {t:'Budismo · Desapego',q:'«Eres el cielo vasto; los pensamientos oscuros son solo nubes cruzando por un rato.»'},
+  {t:'Estoicismo · Ciudadela Interior',q:'«En ningún lugar encuentra el ser humano un retiro más tranquilo que en su propia atención presente.»'},
+  {t:'Budismo · El Segundo Dardo',q:'«La vida lanza el primer dardo; no lances tú el segundo juzgándote por cómo te sientes.»'},
+  {t:'Estoicismo · Acción Presente',q:'«Nadie sale del pozo de un salto. Se sale dominando los próximos sesenta segundos.»'}
+];
+
+/* ---- FRASES DE COACHING AMPLIADAS ---- */
+const COACH_MID=[
+  'Mitad hecha. No pares ahora.',
+  'Seguí. El cuerpo ya está mandando.',
+  'Eso es. Cada segundo cambia tu química.',
+  'Tu atención ya salió del bucle. Sostenelo.',
+  'Bien ahí. No negocies con la mente, seguí.'
+];
+const COACH_LATE=[
+  'Una más. Tu cerebro ya está cambiando de canal.',
+  'Últimos segundos. Vos podés.',
+  'Recta final. Sentí el cambio en el cuerpo.',
+  'Ya casi lo tenés. Terminalo con fuerza.',
+  'Diez segundos más: esto ya es tuyo.'
+];
+
 const E=(c,t,m,d,s,o={})=>({c,t,m,d,s,id:t,...o});
+
+/* ---- BASE COMPLETA DE EJERCICIOS (89 retos en 14 categorías) ---- */
 const EX=[
+// 1. CUERPO Y ACTIVACIÓN (15)
 E('cue','Sentadillas explosivas','f',40,'Pies al ancho de los hombros. Bajá y subí rápido, sin pensar. Contá en voz alta.'),
+E('cue','Sentadillas al pulso','f',45,'Sentadillas al ritmo del pulso sonoro. Bajá y subí con el sonido. Los ojos, en el punto verde.',{dot:1}),
+E('cue','Sentadillas con salto','f',45,'Bajá profundo y explotá hacia arriba con un salto. Sentí los cuádriceps arder: eso es energía moviéndose.'),
 E('cue','Burpees a tu ritmo','f',40,'Abajo, plancha, arriba. Si es mucho, sin salto. Sin parar.'),
 E('cue','Marcha enérgica','f',40,'Marchá en el lugar subiendo bien las rodillas y moviendo los brazos.'),
 E('cue','Sacudida total','f',30,'Sacudí manos, brazos, piernas y hombros, como si te sacaras el polvo de encima.'),
 E('cue','Flexiones inclinadas','fu',40,'Manos en una pared, mesa o respaldo firme. Bajá el pecho y empujá, ritmo parejo.'),
+E('cue','Flexiones al fallo controlado','fu',45,'En el piso o contra una pared o mesa. Pecho abajo, empujá fuerte hasta que los brazos quemen para apagar el ruido mental.'),
 E('cue','Golpes al aire','fu',40,'Golpes rápidos alternando brazos, sentado si querés. Exhalá con cada golpe. Mirá el punto.',{dot:1}),
 E('cue','Postura de poder','fum',45,'Pecho abierto, brazos en V, mentón alto. De pie o sentado. Respirá y ocupá espacio.'),
+E('cue','Tensión isométrica total','fum',30,'Apretá todos los músculos de tu cuerpo al mismo tiempo (puños, brazos, abdomen, piernas) al 90% durante treinta segundos sin soltar.',{w:'Si algo duele, aflojá. Parar está bien.'}),
+E('cue','Apretar y soltar','um',40,'Apretá todo: puños, brazos y abdomen al máximo, diez segundos. Soltá de golpe. Repetí.',{w:'Si algo duele, aflojá. Parar está bien.'}),
 E('cue','Estirate como gato','fum',35,'Estirá los brazos al cielo, arqueá la espalda y bostezá fuerte dos veces.'),
 E('cue','Manos calientes','um',30,'Frotá las manos fuerte diez segundos y apoyalas sobre los ojos cerrados. Sentí el calor.'),
 E('cue','Agua fría en la cara','fum',45,'Agua bien fría en muñecas y cara por treinta segundos. Activa el nervio vago y te ancla al presente.'),
-E('cue','Reacción rápida','fum',30,'Tocá todos los nodos verdes que aparezcan. Cuantos más, mejor. No pienses, el cuerpo decide.',{type:'reaction'}),
-E('men','Parpadeo consciente','fum',45,'Cerrá los ojos tres segundos, abrilos, mirá un punto lejano tres segundos. Repetí diez veces.'),
+
+// 2. MINI-JUEGOS DE ENFOQUE Y DESPEJE MENTAL (3)
+E('jue','Reacción rápida (Puntos verdes)','fum',30,'Tocá todos los nodos verdes que aparezcan. Cuantos más, mejor. No pienses, el cuerpo decide.',{type:'reaction'}),
+E('jue','Disolver el ruido mental','fum',35,'Tocá las esferas ámbar con pensamientos intrusivos para disolverlas antes de que llenen la pantalla.',{type:'dissolve'}),
+E('jue','Pulso Zen (Sincronía)','fum',35,'Tocá el núcleo verde justo cuando alcance el anillo cian punteado. Respirá y encontrá el ritmo.',{type:'zen'}),
+
+// 3. NEUROCIENCIA VESTIBULAR Y EQUILIBRIO (4)
+E('ves','Equilibrio en un pie','f',35,'Parate sobre un solo pie con los brazos abiertos. Si te sentís firme, cerrá los ojos cinco segundos y volvé a abrirlos.'),
+E('ves','Reflejo vestíbulo-ocular','fum',40,'Fijá la mirada en el núcleo 3D del centro y girá la cabeza lentamente de izquierda a derecha sin despegar los ojos del centro.'),
+E('ves','Caminata talón-punta','f',40,'Caminá en línea recta poniendo el talón de un pie pegado a la punta del otro, como en la cuerda floja. Mirá al frente.'),
+E('ves','Inclinación con eje','fu',35,'Sentado o de pie, incliná el torso suavemente hacia un lado y hacia el otro sintiendo cómo cambia el peso y tu centro de gravedad.'),
+
+// 4. TERAPIA SOMÁTICA Y LIBERACIÓN MIOFASCIAL (4)
+E('som','Liberación de mandíbula','fum',40,'Con las yemas de los dedos hacé círculos firmes en las mejillas y sienes. Dejá caer la mandíbula entreabierta y soltá la lengua del paladar.'),
+E('som','Sonido somático Voo','fum',45,'Apoyá una mano en el pecho, inhalá profundo y exhalá vibrando un sonido grave «VOOOO» hasta quedarte sin aire. Sentí vibrar el esternón.'),
+E('som','Caída de hombros consciente','fum',35,'Subí los hombros hasta las orejas inhalando fuerte, sostené tres segundos y dejalos caer de golpe exhalando por la boca.'),
+E('som','Escaneo de apoyo','fum',45,'Sentí los puntos exactos donde tu cuerpo toca el piso o la silla: talones, muslos, espalda. Dejá que el peso caiga hacia abajo.'),
+
+// 5. TEORÍA POLIVAGAL Y NERVIO VAGO (4)
+E('vag','Mirada lateral Rosenberg','fum',45,'Con la cabeza quieta mirando al frente, llevá solo los ojos al extremo derecho hasta que aparezca un bostezo o suspiro. Después al izquierdo.'),
+E('vag','Masaje auricular vagal','fum',40,'Con el dedo índice masajeá suavemente el hueco interno de ambas orejas (la concha auricular) en círculos lentos mientras exhalás largo.'),
+E('vag','Giro cervical panorámico','fu',40,'Girá lentamente la cabeza hacia atrás por encima del hombro derecho mirando el entorno, volvé al centro y repetí hacia la izquierda.'),
+E('vag','Abrazo de mariposa','fum',45,'Cruzá los brazos sobre el pecho, manos bajo las clavículas, y alterná golpecitos suaves izquierda-derecha al ritmo de tu respiración.'),
+
+// 6. TERAPIA DE ACEPTACIÓN Y COMPROMISO — ACT (4)
+E('act','Prefijo de defusión','fum',40,'Tomá el pensamiento que te molesta y decilo en voz alta empezando con: «Estoy teniendo el pensamiento de que...». Notá la distancia.'),
+E('act','Cantá tu preocupación','fum',35,'Agarrá esa frase pesada de tu cabeza y cantala en voz alta con la melodía del «Feliz Cumpleaños» hasta quitarle seriedad.'),
+E('act','Hojas en el arroyo','fum',45,'Imaginá un arroyo tranquilo. Cada pensamiento que aparezca ponelo sobre una hoja y mirá cómo la corriente se lo lleva sin seguirlo.'),
+E('act','Brújula de valores','fum',45,'Más allá de cómo te sentís hoy: ¿qué clase de persona querés ser en los próximos cinco minutos? Elegí una acción mínima coherente con eso.'),
+
+// 7. GIMNASIA CEREBRAL Y COORDINACIÓN CRUZADA (4)
+E('coo','Codo a rodilla cruzado','fu',40,'De pie o sentado, tocá la rodilla izquierda con el codo derecho y luego al revés, alternando al ritmo del pulso.'),
+E('coo','Círculo y cuadrado','fum',35,'Dibujá en el aire un círculo continuo con la mano derecha mientras con la izquierda dibujás un cuadrado al mismo tiempo.'),
+E('coo','Puño, palma, filo','fum',40,'Sobre una mesa o tus muslos, golpeá alternando puño cerrado, palma abierta y canto de la mano cada vez más rápido.'),
+E('coo','Nariz y oreja','fum',35,'Con la mano derecha tocate la nariz y con la izquierda la oreja derecha. Aplaudi y cambiá de lado sin equivocarte.'),
+
+// 8. NEUROACÚSTICA Y VOCALIZACIÓN (4)
+E('voz','Zumbido de abeja (Bhramari)','fum',45,'Tapate suavemente los oídos con los pulgares, inhalá profundo y exhalá haciendo un zumbido grave «MMMM» continuo.'),
+E('voz','Lectura al revés','fum',40,'Elegí una frase cualquiera y decila en voz alta palabra por palabra desde el final hasta el principio.'),
+E('voz','Nota grave ancla','fum',40,'Inhalá por la nariz y emití una vocal «O» bien grave y estable, siguiendo el tono grave del audio.'),
+E('voz','Trabalenguas veloz','fum',35,'Repetí en voz alta lo más rápido que puedas: «Tres tristes tigres tragaban trigo en un trigal» hasta que salga limpio.'),
+
+// 9. RESPIRACIÓN Y CONTROL AUTONÓMICO (7)
 E('res','Suspiro fisiológico','fum',45,'Inhalá por la nariz y sumá un sorbito más de aire. Soltá todo despacio por la boca.',{b:[3,0,6,0]}),
 E('res','Coherencia cardíaca','fum',60,'Cinco segundos adentro, cinco afuera. Seguí el núcleo: se expande y se contrae.',{b:[5,0,5,0]}),
 E('res','Respiración cuadrada','fum',48,'Inhalá cuatro, sostené cuatro, exhalá cuatro, quedate vacío cuatro. Sin forzar.',{b:[4,4,4,4],w:'Si te mareás o te angustia, volvé a respirar normal.'}),
-E('res','Exhalación larga','um',50,'Inhalá cuatro, exhalá largo seis y descansá dos. Cada exhalación te baja las revoluciones.',{b:[4,0,6,2]}),
+E('res','Respiración de fuego','fum',40,'Exhalaciones cortas y potentes por la nariz bombeando el abdomen hacia adentro cada segundo. Oxigena el cerebro de golpe.',{b:[1,0,1,0],w:'Solo sentado o acostado. Si te mareás, parás y respirás normal.'}),
+E('res','Apnea de reinicio','fum',35,'Inhalá profundo, soltá todo el aire y aguantá sin respirar mirando el punto hasta que termine el reloj.',{dot:1,w:'Sin forzar. Si necesitás aire antes, respirá normal.'}),
+E('res','Exhalación larga','um',50,'Inhalá cuatro, exhalá largo seis y descansá dos. Cada exhalación te baja las revoluciones.',{b:[4,0,6,2],w:'Si sentís mareo o angustia, volvé a respirar normal.'}),
+E('res','Respiración rápida','m',30,'Sentado o acostado: respiraciones cortas y rápidas por la nariz con el abdomen. Después exhalá largo y soltá.',{b:[1,0,1,0],w:'Solo sentado o acostado. Nunca en el agua ni manejando.'}),
+
+// 10. ATENCIÓN Y NEUROCIENCIA VISUAL (8)
 E('men','Seguí el punto','fum',45,'Seguí el punto verde solo con los ojos, la cabeza quieta. Respirá lento.',{dot:1}),
+E('men','Visión panorámica','fum',35,'Fijá la vista en un punto y percibí las esquinas sin mover los ojos. Notá cómo se sueltan los hombros.'),
+E('men','Parpadeo consciente','fum',45,'Cerrá los ojos tres segundos, abrilos, mirá un punto lejano tres segundos. Repetí diez veces.'),
 E('men','Cinco, cuatro, tres, dos, uno','fum',45,'Nombrá en voz alta cinco cosas que ves, cuatro que tocás, tres que oís, dos que olés y una que saboreás.'),
 E('men','De siete en siete','fum',45,'Contá hacia atrás desde cien, de a siete. Si te perdés, empezá de nuevo sin enojarte.'),
+E('men','Conteo inverso de alto estrés','fum',35,'En voz alta, restá de 7 en 7 empezando desde 300 (300, 293, 286...) lo más rápido posible mientras seguís el punto.',{dot:1}),
 E('men','Una letra, mil cosas','fum',40,'Elegí una letra y nombrá en voz alta todos los animales, comidas o países que empiecen con ella.'),
 E('men','Cazador de colores','fum',40,'Mirá alrededor y contá en voz alta todo lo azul que veas. Después todo lo redondo.'),
-E('men','Visión panorámica','fum',35,'Fijá la vista en un punto y percibí las esquinas sin mover los ojos. Notá cómo se sueltan los hombros.'),
+
+// 11. ABSURDO Y MICRO-ACCIONES (13)
 E('abs','Pato gigante','fum',30,'Decí en voz alta tres usos para un pato gigante. Cuanto más ridículos, mejor.'),
 E('abs','Relator de fútbol','fum',40,'Narrá lo que estás haciendo como relator argentino. ¡Y la taza queda picando en el área!'),
 E('abs','Documental de animales','fum',35,'Describí tu cuarto como narrador de documental, en voz baja y solemne: «aquí habita la media solitaria».'),
-E('abs','Baile ridículo','f',30,'Bailá lo más ridículo que puedas. Nadie te mira. Seguí el pulso.'),
-E('abs','Marcha de pingüino','f',30,'Caminá como pingüino por la casa hasta que te rías o pasen treinta segundos.'),
 E('abs','Idioma inventado','fum',35,'Inventá un idioma y contale tu día a tu mano sin una sola palabra real. Con gestos y mucha pasión.'),
 E('abs','Presidente pantufla','fum',40,'Elegí un objeto, proclamalo presidente y dale un discurso de tres frases en voz alta.'),
 E('abs','Roberto el mosquito','fum',40,'Ponele un nombre ridículo a tu preocupación, como Roberto el mosquito, y decile en voz alta que hoy se quede quieto.'),
+E('abs','Grito primal contenido','fum',35,'Inhalá profundo y exhalá con un «AAAAA» fuerte desde el diafragma (o un suspiro sonoro). Sacá lo que tengas atorado en el pecho.'),
+E('abs','Ducha fría imaginada','fum',40,'Visualizá agua helada cayendo sobre vos. Frotá tus brazos fuerte con las manos para activar los receptores y respirá rápido.'),
+E('abs','Baile ridículo','f',30,'Bailá lo más ridículo que puedas. Nadie te mira. Seguí el pulso.'),
+E('abs','Marcha de pingüino','f',30,'Caminá como pingüino por la casa hasta que te rías o pasen treinta segundos.'),
+E('abs','Cambio de lugar','fu',40,'Levantate y andá a otra habitación o a una ventana. Abrila. Mirá lo más lejos que puedas.'),
+E('abs','Diez cosas','fu',45,'Agarrá diez objetos fuera de lugar y llevalos a donde van. Contalos en voz alta.'),
+E('abs','Llama de gratitud','fum',45,'Mandale un mensaje a alguien con tres cosas específicas por las que le agradecés hoy. Aunque no las sientas ahora, escribilas.'),
+
+// 12. PNL — PROGRAMACIÓN NEUROLINGÜÍSTICA (7)
 E('pnl','Ancla de fuerza','fum',45,'Recordá un momento en que te sentiste fuerte. Mirá qué veías, qué oías. Apretá pulgar con índice mientras lo sentís: esa es tu ancla.'),
 E('pnl','Cambiá la película','fum',45,'Imaginá tu pensamiento como una imagen. Alejala, bajale el brillo, ponela en blanco y negro y achicala al tamaño de un sello. Notá qué cambia.'),
 E('pnl','Voz de dibujito','fum',40,'Escuchá esa frase que se repite en tu cabeza. Ahora decila en voz alta con voz de dibujito animado, rápida y chillona.'),
@@ -171,11 +349,19 @@ E('pnl','Reencuadre','fum',45,'Tomá eso que te pesa y preguntate: ¿qué otra l
 E('pnl','Tercera posición','fum',45,'Imaginá la escena desde afuera, como si le pasara a alguien que querés. ¿Qué le dirías? Decíselo a vos.'),
 E('pnl','Tu yo de dentro de seis meses','fum',45,'Verte dentro de seis meses con un poco más de energía. Mirá qué hacés, qué escuchás. Traé un detalle al presente.'),
 E('pnl','Interrumpí el patrón','fu',35,'Cambiá el cuerpo ya: pararte, cabeza arriba, hombros atrás y una sonrisa exagerada diez segundos. El cerebro lee el cuerpo.'),
+
+// 13. ESTOICISMO PRÁCTICO (9)
 E('est','Lo que sí depende de mí','fum',45,'Nombrá una cosa que depende de vos hoy y una que no. Soltá la segunda con una exhalación larga. Después hacé la primera.'),
 E('est','Pensamiento, no hecho','fum',40,'Decí en voz alta: esto es un pensamiento, no un hecho. Ahora nombrá un movimiento chiquito que puedas hacer ya.'),
+E('est','Corte de rumia','fum',30,'Decí en voz alta: «Este pensamiento es solo electricidad en mi cerebro, no una orden». Respirá profundo tres veces.'),
 E('est','El obstáculo es el camino','fum',40,'Nombrá en una frase lo que te pesa. Ahora elegí una acción concreta de un minuto —pararte, abrir una ventana, mandar un mensaje— y hacela ya.'),
 E('est','Mirá desde arriba','fum',45,'Imaginate desde el cielo: tu casa, tu ciudad, el planeta. Tu problema es real, pero el mundo es enorme. Respirá ahí.'),
 E('est','Esto es lo que hay','fum',40,'Decí en voz alta: esto es lo que hay. ¿Qué puedo hacer con esto en los próximos diez minutos?'),
+E('est','Enfoque de trinchera','fum',35,'Olvidá el año que viene y olvidá mañana. Tu única misión en el universo ahora mismo es terminar estos treinta y cinco segundos.'),
+E('est','Premeditatio malorum','fum',45,'Imaginá el peor escenario posible. Ahora preguntate: «¿Seguiría vivo? ¿Podría actuar?». La respuesta casi siempre es sí. Entonces actuá.'),
+E('est','Memento mori + acción','fum',45,'Pensá: «Podría ser mi último mes». Ahora: «¿Qué haría diferente hoy?». Elegí esa acción y hacela en los próximos diez minutos.'),
+
+// 14. SALIR DEL POZO (8)
 E('dep','El paso más chico','fum',40,'Elegí lo más pequeño posible: tomar agua, abrir una ventana, ponerte medias. Hacelo ahora aunque no tengas ganas.'),
 E('dep','Luz y aire','fu',45,'Andá a una ventana o salí un minuto. Mirá la luz del cielo y respirá aire de afuera.'),
 E('dep','Un mensaje a alguien','fum',45,'Mandale un mensaje corto a alguien: «pensé en vos» o «¿hablamos un rato?». No hace falta explicar nada.'),
@@ -183,7 +369,8 @@ E('dep','Mano en el pecho','fum',45,'Poné una mano en el pecho y decí: esto es
 E('dep','Tres cosas chiquitas','fum',45,'Nombrá en voz alta tres cosas chiquitas que están bien hoy: un café, una canción, tu cama. Sin exagerar.'),
 E('dep','Cinco minutos nomás','fu',40,'Elegí algo que venís evitando y prometete solo cinco minutos. Después podés parar. Empezá ahora.'),
 E('dep','Acción opuesta','fu',40,'Si el cuerpo pide encerrarse, hacé lo contrario en chiquito: abrí la cortina, poné música, saludá a alguien.'),
-E('dep','Ponele nombre','fum',35,'Poné nombre a lo que sentís con una sola palabra y decila en voz alta. Nombrar baja la intensidad.')];
+E('dep','Ponele nombre','fum',35,'Poné nombre a lo que sentís con una sola palabra y decila en voz alta. Nombrar baja la intensidad.')
+];
 
 /* ---- voz ---- */
 let voices=[],vpoll=0,auditionStop=false;
@@ -266,7 +453,7 @@ function beats(a,b,d){stopB();const t0=performance.now(),lp=()=>{bpm=a+(b-a)*cl(
 function stopB(){clearTimeout(bt);bpm=0}
 const chime=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.35,.16),i*90));
 
-/* ---- ajustes ---- */
+/* ---- ajustes y diálogos ---- */
 function uiSnd(){$('#bS').textContent=S.sound?'🔊':'🔇';$('#kS').checked=S.sound;$('#kV').checked=S.voice;$('#kA').checked=S.auto;$('#kAll').checked=S.allv;$('#vr').value=S.rate}
 $('#bS').onclick=()=>{ac();S.sound=!S.sound;save();uiSnd()};$('#kA').onchange=e=>{S.auto=e.target.checked;save()};
 $('#kS').onchange=e=>{ac();S.sound=e.target.checked;save();uiSnd()};
@@ -275,7 +462,7 @@ $('#vsel').onchange=e=>{S.vname=e.target.value;save();speak('Hola. Soy tu voz gu
 $('#kAll').onchange=e=>{S.allv=e.target.checked;save();loadV(false)};
 $('#vr').oninput=e=>{S.rate=+e.target.value;save()};
 $('#bT').onclick=()=>speak('Hola. Soy tu voz guía. Vamos a cortar el bucle.');
-const dv=$('#dv'),dh=$('#dh');
+const dv=$('#dv'),dh=$('#dh'),dc=$('#dc');
 const openV=()=>{vpoll=0;loadV(false);uiSnd();$('#vnote').textContent=platformNote();if(!dv.open)dv.showModal()};
 $('#bV').onclick=openV;$('#bV2').onclick=openV;
 $('#bVr').onclick=()=>{loadV(true)};
@@ -286,40 +473,128 @@ dh.addEventListener('close',()=>{try{speechSynthesis.cancel()}catch(e){}});
 uiSnd();
 const fatal=m=>{const f=$('#fatal');f.textContent=m+' La app sigue funcionando sin los fondos 3D y el botón de ayuda también.';f.hidden=false};
 
-/* ---- escena 3D ---- */
-let gl=false,R,sc3,cam,pp,pg,core,wire,inner,glow,NP=1800;
+/* ---- catálogo por categoría y ejercicio ---- */
+let selCat='all';
+function renderCatalog(){
+  const chips=$('#catChips'),list=$('#exList');
+  chips.innerHTML='';
+  const allBtn=document.createElement('button');
+  allBtn.type='button';allBtn.className='chip'+(selCat=='all'?' on':'');
+  allBtn.textContent='Todas ('+EX.length+')';
+  allBtn.onclick=()=>{selCat='all';renderCatalog()};
+  chips.appendChild(allBtn);
+  Object.entries(CATS).forEach(([k,label])=>{
+    const cnt=EX.filter(e=>e.c==k).length;
+    const b=document.createElement('button');
+    b.type='button';b.className='chip'+(selCat==k?' on':'');
+    b.textContent=label+' ('+cnt+')';
+    b.onclick=()=>{selCat=k;renderCatalog()};
+    chips.appendChild(b);
+  });
+  list.innerHTML='';
+  const items=selCat=='all'?EX:EX.filter(e=>e.c==selCat);
+  items.forEach(ex=>{
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='ex-item';
+    const mobTxt=ex.m=='fum'?'Todas':ex.m=='fu'?'Pie/Silla':ex.m=='um'?'Silla/Piso':ex.m=='f'?'Pie':'Piso';
+    btn.innerHTML=`<div><b>${ex.t}</b><small>${CATS[ex.c]} · ${ex.s.slice(0,78)}${ex.s.length>78?'…':''}</small></div><span class="ex-badge">${ex.d}s · ${mobTxt}</span>`;
+    btn.onclick=()=>{
+      dc.close();
+      ac();
+      autoL=-1;
+      endV();
+      run(ex);
+    };
+    list.appendChild(btn);
+  });
+}
+const openCat=()=>{renderCatalog();if(!dc.open)dc.showModal()};
+$('#bCat').onclick=openCat;
+
+/* ---- escena 3D (ESFERA CÓSMICA CON CABEZA ADENTRO) ---- */
+let gl=false,R,sc3,cam,pp,pg,core,wire,inner,glow,halo,head,headMat,realHead=null,NP=2000;
+const MODEL_URL='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/LeePerrySmith/LeePerrySmith.glb';
 try{
 R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x050508,1);
-sc3=new THREE.Scene();sc3.fog=new THREE.FogExp2(0x050508,.02);cam=new THREE.PerspectiveCamera(60,1,.1,200);
+sc3=new THREE.Scene();sc3.fog=new THREE.FogExp2(0x050508,.018);cam=new THREE.PerspectiveCamera(60,1,.1,200);
 pp=new Float32Array(NP*3);const pc=new Float32Array(NP*3),cs=[0x00f0ff,0x39ff14,0xffaa00].map(c=>new THREE.Color(c));
-for(let i=0;i<NP;i++){const a=Math.random()*6.283,r=3+Math.pow(Math.random(),.7)*14,u=Math.random(),c=u<.6?cs[0]:u<.85?cs[1]:cs[2];pp[i*3]=Math.cos(a)*r;pp[i*3+1]=Math.sin(a)*r;pp[i*3+2]=-Math.random()*90;pc[i*3]=c.r;pc[i*3+1]=c.g;pc[i*3+2]=c.b}
+for(let i=0;i<NP;i++){const a=Math.random()*6.283,r=3.4+Math.pow(Math.random(),.7)*14,u=Math.random(),c=u<.6?cs[0]:u<.85?cs[1]:cs[2];pp[i*3]=Math.cos(a)*r;pp[i*3+1]=Math.sin(a)*r;pp[i*3+2]=-Math.random()*90;pc[i*3]=c.r;pc[i*3+1]=c.g;pc[i*3+2]=c.b}
 pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
-const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));pts.frustumCulled=false;sc3.add(pts);
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.15,vertexColors:true,transparent:true,opacity:.88,depthWrite:false,blending:THREE.AdditiveBlending}));pts.frustumCulled=false;sc3.add(pts);
+
 core=new THREE.Group();
-wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0x00f0ff,wireframe:true,transparent:true,opacity:.9}));
-inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,0),new THREE.MeshBasicMaterial({color:0x39ff14,wireframe:true}));
-glow=new THREE.Mesh(new THREE.SphereGeometry(.5,16,16),new THREE.MeshBasicMaterial({color:0x00f0ff,transparent:true,opacity:.16,depthWrite:false}));
-core.add(wire,inner,glow);sc3.add(core);
+/* Esfera cósmica (más transparente para que se vea la cabeza) + anillo orbital */
+wire=new THREE.Mesh(new THREE.IcosahedronGeometry(1.72,2),new THREE.MeshBasicMaterial({color:0x00f0ff,wireframe:true,transparent:true,opacity:.45}));
+inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.88,1),new THREE.MeshBasicMaterial({color:0x39ff14,wireframe:true,transparent:true,opacity:.85}));
+glow=new THREE.Mesh(new THREE.SphereGeometry(.78,20,20),new THREE.MeshBasicMaterial({color:0x00f0ff,transparent:true,opacity:.18,depthWrite:false}));
+halo=new THREE.Mesh(new THREE.TorusGeometry(2.15,.025,12,72),new THREE.MeshBasicMaterial({color:0xffaa00,transparent:true,opacity:.45}));
+halo.rotation.x=1.1;
+head=new THREE.Group();
+core.add(wire,inner,glow,halo,head);sc3.add(core);
+
+/* Cabeza 3D real (escaneo gratuito de Lee Perry-Smith, CC BY 3.0) en malla dorada que contrasta con el cian.
+   Mientras carga, o si no carga, se ve el núcleo verde de siempre. */
+headMat=new THREE.ShaderMaterial({
+  uniforms:{uTime:{value:0},uPulse:{value:0},uColor:{value:new THREE.Color(0xffb627)},uCut:{value:-99}},
+  side:THREE.DoubleSide,extensions:{derivatives:true},
+  vertexShader:`varying vec3 vP;varying vec3 vN;varying vec3 vV;
+    void main(){vP=position;vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float uTime;uniform float uPulse;uniform vec3 uColor;uniform float uCut;
+    varying vec3 vP;varying vec3 vN;varying vec3 vV;
+    float line(float v){float w=fwidth(v);float f=abs(fract(v-0.5)-0.5);return 1.0-smoothstep(w*0.6,w*1.6,f);}
+    void main(){
+      if(vP.y<uCut)discard;
+      vec3 n=normalize(vN);
+      float g=max(line(atan(vP.x,vP.z)*30.0/3.14159),line(vP.y*15.0));
+      float fr=pow(1.0-max(dot(n,normalize(vV)),0.0),3.5);
+      float scan=exp(-pow((fract(vP.y*0.22-uTime*0.12)-0.5)*30.0,2.0))*0.12;
+      float fill=0.04*max(dot(n,normalize(vec3(0.0,0.3,1.0))),0.0);
+      vec3 col=vec3(0.03,0.015,0.0)+uColor*(g*(0.9+0.25*uPulse)+fr*0.3+scan*(1.0-g)+fill);
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+if(THREE.GLTFLoader)new THREE.GLTFLoader().load(MODEL_URL,gltf=>{
+  let src=null;gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(o=>{if(!src&&o.isMesh)src=o});
+  if(!src)return;
+  const geo=src.geometry.clone();geo.applyMatrix4(src.matrixWorld);
+  if(!geo.attributes.normal)geo.computeVertexNormals();
+  geo.computeBoundingBox();
+  const c=new THREE.Vector3(),sz=new THREE.Vector3();geo.boundingBox.getCenter(c);geo.boundingBox.getSize(sz);
+  const s0=2.7/sz.y;geo.translate(-c.x,-c.y,-c.z);geo.scale(s0,s0,s0);
+  // busca el mentón en el perfil frontal y corta cuello y hombros
+  const P=geo.attributes.position,bins=new Map();
+  for(let i=0;i<P.count;i++){if(Math.abs(P.getX(i))>.05)continue;const b=Math.round(P.getY(i)/.02),z=P.getZ(i);if(!bins.has(b)||z>bins.get(b))bins.set(b,z)}
+  const keys=[...bins.keys()].sort((a,b)=>a-b);let noseZ=-9,noseB=0;
+  for(const b of keys)if(bins.get(b)>noseZ){noseZ=bins.get(b);noseB=b}
+  let cut=-1.35;for(const b of keys){if(b>=noseB)break;if(bins.get(b)>noseZ-.4){cut=b*.02-.04;break}}
+  const top=1.35,k2=2.3/(top-cut);                       // cabe dentro de la esfera
+  geo.translate(0,-(top+cut)/2,0);geo.scale(k2,k2,k2);
+  headMat.uniforms.uCut.value=-1.15;
+  realHead=new THREE.Mesh(geo,headMat);head.add(realHead);
+  inner.visible=false;glow.visible=false;                 // la cabeza reemplaza al núcleo verde
+},undefined,()=>{});
+
 const rs=()=>{const W=innerWidth,H=innerHeight;R.setSize(W,H,false);cam.aspect=W/H;cam.position.z=Math.max(9,7.6/(W/H));cam.updateProjectionMatrix()};addEventListener('resize',rs);rs();gl=true
 }catch(e){fatal('No se pudo iniciar WebGL.')}
 
 /* ---- estado ---- */
-let sinceA=0,autoL=-1,phase='start',cur=null,el=0,dur=45,bre=null,lastS=-1,coach=0,lastEx={id:'',c:''},busy=false,skipI=false,dotOn=false,dotT=0,sp=3,spT=3,cy=0,cyT=0,csc=1,cscT=.8,bk=0;
-let reactScore=0,reactTimer=null;
+let sinceA=0,autoL=-1,phase='start',cur=null,el=0,dur=45,bre=null,lastS=-1,coach=0,lastEx={id:'',c:''},busy=false,skipI=false,dotOn=false,dotT=0,sp=3,spT=3,cy=0,cyT=0,csc=1.15,cscT=1.15,bk=0;
+let gameScore=0,gameTimer=null,zenAnim=null;
 const px={x:0,y:0};addEventListener('pointermove',e=>{px.x=e.clientX/innerWidth*2-1;px.y=-(e.clientY/innerHeight*2-1)});
-const CFG={start:[0,.8,2.5],intro:[0,1,5],se:[0,.6,3],ch:[0,.9,7],rv:[0,1.1,9],hb:[0,.8,4]};
+const CFG={start:[0,1.15,2.5],intro:[0,1.3,5],se:[0,.85,3],ch:[0,1.2,7],rv:[0,1.4,9],hb:[0,1.15,4]};
 const ph=p=>{phase=p;document.body.dataset.p=p;const c=CFG[p];cyT=c[0];cscT=c[1];spT=c[2]};
 const show=id=>document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==id));
-const paused=()=>dv.open||dh.open||document.hidden;
-function showP(t,ms){const w=$('#pw');w.innerHTML='';const d=document.createElement('div');d.className='ph';d.textContent=t;d.style.setProperty('--d',ms/1e3+'s');w.appendChild(d);ann(t)}
+const paused=()=>dv.open||dh.open||dc.open||document.hidden;
+function showP(t,ms){const w=$('#pw');w.innerHTML='';const d=document.createElement('div');d.className='ph'+(t.length>95?' xl':t.length>45?' long':'');d.textContent=t;d.style.setProperty('--d',ms/1e3+'s');w.appendChild(d);ann(t)}
 
-/* ---- intro ---- */
+/* ---- intro con separadores budistas y estoicos ---- */
 let skipRes;const skipP=new Promise(r=>skipRes=r);
 $('#skip').onclick=()=>{skipI=true;try{speechSynthesis.cancel()}catch(e){}skipRes()};
 const say=async(t,ms)=>{showP(t,ms);await Promise.race([Promise.all([sleep(ms),speak(t)]),skipP])};
 async function begin(q){ac();if(q){S.sound=false;S.voice=false;uiSnd()}show('none');ph('intro');
-const a=rnd(DEEP);let b=rnd(DEEP);while(b==a)b=rnd(DEEP);
-for(const t of['Frená la cabeza.','Ahora manda el cuerpo.','No importa qué te trajo hasta acá.',a,b,'Vamos a cambiar tu química en 60 segundos.']){if(skipI)break;await say(t,1900+t.length*50)}
+const a=rnd(WISDOM);let b=rnd(WISDOM);while(b===a)b=rnd(WISDOM);
+for(const t of['Frená la cabeza.','Ahora manda el cuerpo.',a.q,b.q,'Vamos a cambiar tu química en 60 segundos.']){if(skipI)break;await say(t,2100+t.length*48)}
 $('#pw').innerHTML='';goSel()}
 $('#bE').onclick=()=>begin(false);$('#bQ').onclick=()=>begin(true);
 
@@ -327,40 +602,96 @@ $('#bE').onclick=()=>begin(false);$('#bQ').onclick=()=>begin(true);
 function goSel(){autoL=-1;ph('se');show('se');speak('¿Cómo está tu cuerpo ahora? Elegí una opción.');ann('¿Cómo está tu cuerpo ahora?');const f=$('#se .mob');f&&f.focus({preventScroll:true})}
 document.querySelectorAll('#se .mob').forEach(b=>b.onclick=()=>{S.mob=b.dataset.m;save();ac();nextEx()});
 
-/* ---- reacción rápida ---- */
-function updateReactScore(){if(cur&&cur.type=='reaction')$('#ct').textContent='NODOS: '+reactScore}
-function startReact(ex){
-  reactScore=0;
-  $('#react').innerHTML='';
-  $('#react').classList.add('on');
-  updateReactScore();
-  const spawn=()=>{
-    if(phase!='ch'||cur!==ex){return}
-    if(paused()){reactTimer=setTimeout(spawn,400);return}
-    const W=innerWidth,H=innerHeight,size=64;
-    const padT=Math.max(200,H*0.24),padB=Math.max(240,H*0.28);
-    const rangeY=Math.max(20,H-padT-padB-size);
-    const x=20+Math.random()*Math.max(40,W-40-size);
-    let y=padT+Math.random()*rangeY;
-    y=Math.min(y,H-padB-size);
-    const b=document.createElement('button');
-    b.className='tg';b.type='button';b.setAttribute('aria-label','Nodo de energía');
-    b.style.left=x+'px';b.style.top=y+'px';
-    b.onclick=()=>{
-      if(!b.isConnected)return;
-      b.remove();
-      reactScore++;
-      updateReactScore();
-      tone(900+Math.min(reactScore,25)*18,.06,.13);
+/* ---- MINI-JUEGOS (Puntos verdes / Disolver pensamientos / Pulso Zen) ---- */
+const BAD_THOUGHTS=['No voy a poder','Todo sale mal','Es mi culpa','No tengo salida','Siempre igual','No alcanza','¿Y si fracaso?','Estoy solo/a','No sirvo','Qué desastre'];
+function updateGameHud(label){if(cur&&cur.type)$('#ct').textContent=label+': '+gameScore}
+
+function startMiniGame(ex){
+  gameScore=0;
+  const box=$('#react');
+  box.innerHTML='';
+  box.classList.add('on');
+
+  if(ex.type==='reaction'){
+    updateGameHud('NODOS VERDES');
+    const spawn=()=>{
+      if(phase!='ch'||cur!==ex)return;
+      if(paused()){gameTimer=setTimeout(spawn,400);return}
+      const W=innerWidth,H=innerHeight,size=64;
+      const padT=Math.max(190,H*0.23),padB=Math.max(230,H*0.27);
+      const x=20+Math.random()*Math.max(40,W-40-size);
+      const y=Math.min(padT+Math.random()*Math.max(20,H-padT-padB-size),H-padB-size);
+      const b=document.createElement('button');
+      b.className='tg';b.type='button';b.setAttribute('aria-label','Nodo de energía');
+      b.style.left=x+'px';b.style.top=y+'px';
+      b.onclick=()=>{
+        if(!b.isConnected)return;
+        b.remove();gameScore++;updateGameHud('NODOS VERDES');
+        tone(900+Math.min(gameScore,25)*18,.06,.13);
+      };
+      box.appendChild(b);
+      setTimeout(()=>b.remove(),1350);
+      gameTimer=setTimeout(spawn,340+Math.random()*250);
     };
-    $('#react').appendChild(b);
-    setTimeout(()=>{b.remove()},1300);
-    reactTimer=setTimeout(spawn,340+Math.random()*260);
-  };
-  spawn();
+    spawn();
+  }
+  else if(ex.type==='dissolve'){
+    updateGameHud('RUIDO DISUELTO');
+    const spawn=()=>{
+      if(phase!='ch'||cur!==ex)return;
+      if(paused()){gameTimer=setTimeout(spawn,400);return}
+      const W=innerWidth,H=innerHeight;
+      const padT=Math.max(190,H*0.23),padB=Math.max(230,H*0.27);
+      const x=16+Math.random()*Math.max(60,W-210);
+      const y=Math.min(padT+Math.random()*Math.max(20,H-padT-padB-54),H-padB-54);
+      const b=document.createElement('button');
+      b.className='thought-orb';b.type='button';
+      b.textContent=rnd(BAD_THOUGHTS);
+      b.style.left=x+'px';b.style.top=y+'px';
+      b.onclick=()=>{
+        if(!b.isConnected||b.classList.contains('pop'))return;
+        b.classList.add('pop');
+        b.textContent='✨ Solo un pensamiento';
+        gameScore++;updateGameHud('RUIDO DISUELTO');
+        tone(660+Math.min(gameScore,20)*22,.12,.14);
+        setTimeout(()=>b.remove(),220);
+      };
+      box.appendChild(b);
+      setTimeout(()=>b.remove(),2200);
+      gameTimer=setTimeout(spawn,620+Math.random()*320);
+    };
+    spawn();
+  }
+  else if(ex.type==='zen'){
+    updateGameHud('SINCRONÍAS ZEN');
+    box.innerHTML='<div id="zen-wrap"><div id="zen-target"></div><button id="zen-pulse" type="button" aria-label="Sincronizar pulso"></button></div>';
+    const orb=$('#zen-pulse');
+    let t0=performance.now(),curSize=40;
+    const loop=now=>{
+      if(phase!='ch'||cur!==ex)return;
+      const cycle=((now-t0)%2400)/2400; // 0..1 cada 2.4s
+      curSize=36+Math.sin(cycle*Math.PI)*134; // llega a 170px pasando por 140px
+      orb.style.width=curSize+'px';orb.style.height=curSize+'px';
+      zenAnim=requestAnimationFrame(loop);
+    };
+    zenAnim=requestAnimationFrame(loop);
+    orb.onclick=()=>{
+      const diff=Math.abs(curSize-140);
+      if(diff<26){
+        gameScore++;updateGameHud('SINCRONÍAS ZEN');
+        tone(528+Math.min(gameScore,15)*30,.18,.18);
+        orb.style.boxShadow='0 0 55px #00f0ff';
+        setTimeout(()=>orb.style.boxShadow='0 0 28px var(--gr)',180);
+      }else{
+        tone(220,.08,.08);
+      }
+    };
+  }
 }
-function stopReact(){
-  clearTimeout(reactTimer);reactTimer=null;
+
+function stopMiniGame(){
+  clearTimeout(gameTimer);gameTimer=null;
+  cancelAnimationFrame(zenAnim);zenAnim=null;
   $('#react').innerHTML='';
   $('#react').classList.remove('on');
   $('#ch').classList.remove('react');
@@ -370,8 +701,8 @@ function stopReact(){
 const tm=$('#tm'),cu=$('#cu');
 function run(ex){
   cur=ex;el=0;dur=ex.d;lastS=-1;coach=0;lastEx={id:ex.id,c:ex.c};ph('ch');show('ch');
-  const isReact=ex.type=='reaction';
-  $('#ch').classList.toggle('react',isReact);
+  const isGame=!!ex.type;
+  $('#ch').classList.toggle('react',isGame);
   $('#ct').textContent=CATS[ex.c].toUpperCase();
   $('#ht').textContent=ex.t;
   $('#hs').textContent=ex.s;
@@ -381,9 +712,9 @@ function run(ex){
   dotOn=!!ex.dot;
   $('#trk').hidden=!dotOn;dotT=0;
   if(bre)stopB();
-  else if(!isReact){const b=BPM[ex.c];beats(b[0],b[1],ex.d)}
+  else if(!isGame){const b=BPM[ex.c]||[65,95];beats(b[0],b[1],ex.d)}
   else stopB();
-  if(isReact){startReact(ex)}
+  if(isGame){startMiniGame(ex)}
   speak(ex.t+'. '+ex.s);ann(ex.t+'. '+ex.s)
 }
 function brth(){const[i,h,o,h2]=bre.p,T=i+h+o+h2,t=el%T;let p,k;
@@ -393,26 +724,44 @@ function tick(dt){el+=dt;const rem=Math.max(0,dur-el),s=Math.ceil(rem);
 if(s!=lastS){lastS=s;tm.textContent=s;if(s>0&&s<=3&&!bre)tone(880,.08,.15)}
 $('#bar').style.width=rem/dur*100+'%';if(bre)brth();
 if(dotOn){dotT+=dt*(RM?.6:1);const tr=$('#trk');$('#dot').style.transform='translateX('+(Math.sin(dotT*1.6)+1)/2*(tr.clientWidth-24)+'px)'}
-const r=el/dur;if(!bre){if(coach==0&&r>.45){coach=1;const t=rnd(['Mitad hecha. No pares ahora.','Seguí. El cuerpo ya está mandando.']);cu.textContent=t;speak(t)}else if(coach==1&&r>.75){coach=2;const t=rnd(['Una más. Tu cerebro ya está cambiando de canal.','Últimos segundos. Vos podés.']);cu.textContent=t;speak(t)}}
+const r=el/dur;
+if(!bre && !cur.type){
+  if(coach==0&&r>.45){coach=1;const t=rnd(COACH_MID);cu.textContent=t;speak(t)}
+  else if(coach==1&&r>.75){coach=2;const t=rnd(COACH_LATE);cu.textContent=t;speak(t)}
+}
 if(rem<=0)fin(true)}
-function endV(){dotOn=false;bre=null;stopB();stopReact()}
+function endV(){dotOn=false;bre=null;stopB();stopMiniGame()}
 function fin(ok){
-  const wasReact=cur&&cur.type=='reaction';
+  const gameType=cur&&cur.type;
   endV();
   let m;
   if(ok){
     const t=ds(new Date());
     if(S.last!=t){const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last==ds(y)?S.streak+1:1;S.last=t}
     S.total++;save();chime();
-    if(wasReact&&reactScore>0)m='¡Tocaste '+reactScore+' nodos! Eso fue tuyo.';
-    else m=S.total==1?'DESBLOQUEASTE LA MÁQUINA':'Listo. Eso fue tuyo.';
+    if(gameType==='reaction'&&gameScore>0)m='¡Atrapaste '+gameScore+' nodos verdes! Mente enfocada.';
+    else if(gameType==='dissolve'&&gameScore>0)m='¡Disolviste '+gameScore+' pensamientos intrusivos!';
+    else if(gameType==='zen'&&gameScore>0)m='¡'+gameScore+' sincronías Zen logradas!';
+    else m=S.total==1?'DESBLOQUEASTE SHAKA-MIND':'Listo. Eso fue tuyo.';
   }else m='Está bien parar. Cuando quieras, seguimos.';
-  hub(ok,m);
-  speak(ok&&S.total==1?'Desbloqueaste la máquina. Cuando quieras, pedí otro reto.':m);
+  const w=hub(ok,m);
+  // la voz lee el mensaje y la frase del separador; el modo continuo espera a que termine y da unos segundos más
+  const said=speak((ok&&S.total==1?'Desbloqueaste Shaka-Mind.':m)+' '+w.q.replace(/[«»]/g,''));
+  said.then(()=>{if(phase=='hb'&&autoL===-2){autoL=5;$('#bF').textContent='⏸ FRENAR (5)'}});
 }
-function hub(ok,m){ph('hb');show('hb');$('#hm').textContent=m;$('#hq').textContent=rnd(DEEP);ann(m);
-$('#hst').textContent='Racha: '+S.streak+(S.streak==1?' día':' días')+' · Retos completados: '+S.total;
-$('#bM').textContent='Modo: '+MN[S.mob]+' · cambiar';$('#enb').hidden=!ok;document.querySelectorAll('#en .btn').forEach(b=>b.classList.remove('sel'));autoL=ok&&S.auto?5:-1;$('#bF').hidden=autoL<0;$('#bF').textContent='⏸ FRENAR (5)';$('#bB').focus({preventScroll:true})}
+function hub(ok,m){
+  ph('hb');show('hb');
+  $('#hm').textContent=m;
+  const w=rnd(WISDOM);
+  $('#hqTag').textContent='SEPARADOR · '+w.t.toUpperCase();
+  $('#hq').textContent=w.q;
+  ann(m+' '+w.q);
+  $('#hst').textContent='Racha: '+S.streak+(S.streak==1?' día':' días')+' · Retos completados: '+S.total;
+  $('#bM').textContent='Modo: '+MN[S.mob]+' · cambiar';$('#enb').hidden=!ok;document.querySelectorAll('#en .btn').forEach(b=>b.classList.remove('sel'));
+  autoL=ok&&S.auto?-2:-1;                                  // -2 = esperando que la voz termine la frase
+  $('#bF').hidden=autoL==-1;$('#bF').textContent='⏸ FRENAR';$('#bB').focus({preventScroll:true});
+  return w
+}
 const en=$('#en');for(let n=1;n<=5;n++){const b=document.createElement('button');b.className='btn a';b.textContent=n;b.setAttribute('aria-label','Energía '+n+' de 5');b.onclick=()=>{S.energy.push({d:ds(new Date()),v:n});S.energy=S.energy.slice(-60);save();en.querySelectorAll('.btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};en.appendChild(b)}
 $('#bM').onclick=goSel;
 async function nextEx(){if(busy)return;busy=true;try{
@@ -424,7 +773,7 @@ await sleep(RM?500:900);w.innerHTML='';run(ex)}finally{busy=false}}
 $('#bB').onclick=nextEx;$('#bF').onclick=()=>{autoL=-1;$('#bF').hidden=true};
 const stopEx=()=>{if(phase!='ch')return;endV();speak('Está bien parar. Cuando quieras, seguimos.');S.total>0?hub(false,'Está bien parar. Cuando quieras, seguimos.'):goSel()};
 $('#bP').onclick=stopEx;$('#bD').onclick=()=>{if(phase=='ch')fin(true)};$('#bO').onclick=()=>{if(phase=='ch'){endV();nextEx()}};
-addEventListener('keydown',e=>{if(dv.open||dh.open)return;if(e.key=='Escape')stopEx();if(phase=='se'&&'123'.includes(e.key)){S.mob='fum'[+e.key-1];save();nextEx()}});
+addEventListener('keydown',e=>{if(dv.open||dh.open||dc.open)return;if(e.key=='Escape')stopEx();if(phase=='se'&&'123'.includes(e.key)){S.mob='fum'[+e.key-1];save();nextEx()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)try{speechSynthesis.cancel()}catch(e){}});
 
 /* ---- render ---- */
@@ -435,9 +784,10 @@ let v=spT;if(phase=='ch')v=bre?1.8:4+(bpm-60)*.2;if(RM)v*=.45;sp+=(v-sp)*(1-Math
 if(!gl)return;const zm=cam.position.z-.5;
 for(let i=0;i<NP;i++){let z=pp[i*3+2]+sp*(.7+(i%7)*.09)*dt;if(z>zm)z-=zm+90;pp[i*3+2]=z}pg.attributes.position.needsUpdate=true;
 const k=1-Math.exp(-dt*3);cy+=(cyT-cy)*k;core.position.y=cy;
-const sT=cscT*(bre?.7+.8*bk:1+pulse*.09);csc+=(sT-csc)*(1-Math.exp(-dt*(bre?4:10)));core.scale.setScalar(csc);
+const sT=cscT*(bre?.75+.85*bk:1+pulse*.09);csc+=(sT-csc)*(1-Math.exp(-dt*(bre?4:10)));core.scale.setScalar(csc);
 core.rotation.y+=(px.x*.6-core.rotation.y)*k*.6;core.rotation.x+=(-px.y*.45-core.rotation.x)*k*.6;
-wire.rotation.y+=dt*.3;inner.rotation.y-=dt*.5;inner.rotation.z+=dt*.3;glow.material.opacity=.14+.2*pulse+(bre?.12*bk:0);
+wire.rotation.y+=dt*.28;inner.rotation.y-=dt*.48;inner.rotation.z+=dt*.3;halo.rotation.z+=dt*.22;glow.material.opacity=.16+.22*pulse+(bre?.12*bk:0);
+if(realHead){head.rotation.y=Math.sin(ts*.00035)*.35*(RM?.35:1);headMat.uniforms.uPulse.value=pulse;headMat.uniforms.uTime.value=ts/1e3}
 R.render(sc3,cam)}
 ph('start');$('#bE').focus({preventScroll:true});requestAnimationFrame(fr);
 </script></body></html>
