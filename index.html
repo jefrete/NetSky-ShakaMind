@@ -384,7 +384,7 @@ return 6};
 const cv=()=>{
   try{
     const all=speechSynthesis.getVoices()||[];
-    return all.find(v=>v.name===S.vname) || all.find(v=>/^es/i.test(v.lang)) || all[0] || null;
+    return all.find(v=>v.name===S.vname) || all.slice().sort((a,b)=>sc(a)-sc(b))[0] || all[0] || null;
   }catch(e){return null}
 };
 function loadV(force){
